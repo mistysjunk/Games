@@ -66616,7 +66616,7 @@ RH.CHAPTERS = [
     }).catch(function () {});
   }
   /* ---------- Oct 26: every half-done drawing is remembered (on this device AND in her Claude account), so closing the game never loses her place ---------- */
-  var PKEY = KEY + "-prog", PROG = { d: {}, last: null, at: 0 }, progDoc = null, progT = 0, progSent = "", moved = false, PMAX = 40;
+  var PKEY = KEY + "-prog", PROG = { d: {}, last: null, at: 0 }, progDoc = null, progT = 0, progSent = "", moved = false, PMAX = 40, freshId = null;
   function goodP(p) { return !!p && p.seed > 0 && Array.isArray(p.t) && p.t.length > 0 && p.t.every(function (v) { return typeof v === "number" && isFinite(v); }); }
   function cleanProg(o) { // keep only well-formed entries, newest first, at most PMAX of them
     var out = { d: {}, last: null, at: 0 };
@@ -66670,6 +66670,7 @@ RH.CHAPTERS = [
     try { localStorage.setItem(KEY + "-now", JSON.stringify({ level: LEVELS[level].id, seed: seed, t: t })); } catch (e) {}
     if (!strokes.length) return;
     var id = LEVELS[level].id, done = strokes.every(function (_, i) { return placed(i); }), old = PROG.d[id], had = goodP(old);
+    if (freshId === id) return;                                         // Dec 2: a drawing she just reset takes no saved spot until she moves a line
     if (!moved && !had) return;                                         // a drawing only counts as half-done once she has touched it
     var now = moved ? Date.now() : (old.at || 1);                       // just opening the game does not make an old place look newer than one from her other device
     if (done) { PROG.d[id] = { done: true, at: now }; if (PROG.last === id) PROG.last = null; }   // a finished picture starts fresh next time
@@ -66993,7 +66994,7 @@ RH.CHAPTERS = [
   function endDrag(e) {
     if (!drag || e.pointerId !== drag.id) return;
     drag = null;
-    moved = true; moves++;
+    moved = true; moves++; freshId = null;
     if (together()) snapAll(); else settle(sel, px(16, sel));
     update();
     saveNow();
@@ -67008,7 +67009,7 @@ RH.CHAPTERS = [
   function rClear() { rTaps = 0; clearTimeout(rTimer); rBtn.textContent = "Reset"; rBtn.classList.remove("arm"); }
   rBtn.addEventListener("click", function () {
     rTaps++; clearTimeout(rTimer);
-    if (rTaps >= 3) { rClear(); moved = true; moves++; load(level, true); return; }
+    if (rTaps >= 3) { rClear(); var rid = LEVELS[level].id; if (PROG.d[rid]) { delete PROG.d[rid]; if (PROG.last === rid) PROG.last = null; progStore(); } freshId = rid; moved = true; moves++; load(level, true); return; }   // Dec 2: Reset frees this drawing's saved spot
     rBtn.textContent = "Tap " + (3 - rTaps) + " more"; rBtn.classList.add("arm");
     rTimer = setTimeout(rClear, 3000);
   });
@@ -67090,7 +67091,7 @@ RH.CHAPTERS = [
       t[sel] += (e.key === "ArrowRight" ? 1 : -1) * px(3, sel);
       if (together()) snapAll(); else settle(sel, px(4, sel));
       update();
-      saveNow();
+      freshId = null; saveNow();
       e.preventDefault();
     } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       select((sel + (e.key === "ArrowDown" ? 1 : strokes.length - 1)) % strokes.length);
