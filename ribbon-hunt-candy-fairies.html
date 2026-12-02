@@ -184,6 +184,11 @@ h2, p { margin: 0; }
 /* Corner text and buttons */
 .hud { position: absolute; display: flex; gap: 0.35rem; align-items: center; }
 .tl { top: 0.5rem; left: 0.75rem; }
+/* Dec 2: the Reset button sits right under Drawings; it needs three taps so one stray tap never wipes a half-done drawing */
+.tl { align-items: flex-start; }
+.tl .col { display: flex; flex-direction: column; gap: 0.3rem; width: 4.9rem; }
+.tl .col button { width: 100%; padding-left: 0.2rem; padding-right: 0.2rem; white-space: nowrap; }
+#again.arm { border-color: var(--gold); color: var(--gold); }
 .tr { top: 0.5rem; right: 0.75rem; }
 /* the buttons over the picture are kept small on purpose, so they cover as little of it as possible */
 .hud button { min-height: 1.75rem; padding: 0.1rem 0.55rem; font-size: 0.75rem; border-radius: 0.4rem; }
@@ -303,8 +308,10 @@ button:hover { border-color: var(--text-soft); }
   </svg>
 
   <div class="hud tl">
-    <button type="button" id="open">Drawings</button>
-    <button type="button" id="again" hidden>Scramble</button>
+    <div class="col">
+      <button type="button" id="open">Drawings</button>
+      <button type="button" id="again" aria-label="Reset this drawing (tap three times)">Reset</button>
+    </div>
     <button type="button" id="count">Show count</button>
     <button type="button" id="colors" hidden>Color: Rainbow</button>
     <button type="button" id="lmode" hidden>Lines: Own colors</button>
@@ -23481,7 +23488,7 @@ RH.CHAPTERS = [
     }).catch(function () {});
   }
   /* ---------- Oct 26: every half-done drawing is remembered (on this device AND in her Claude account), so closing the game never loses her place ---------- */
-  var PKEY = KEY + "-prog", PROG = { d: {}, last: null, at: 0 }, progDoc = null, progT = 0, progSent = "", moved = false, PMAX = 40;
+  var PKEY = KEY + "-prog", PROG = { d: {}, last: null, at: 0 }, progDoc = null, progT = 0, progSent = "", moved = false, PMAX = 40, freshId = null;
   function goodP(p) { return !!p && p.seed > 0 && Array.isArray(p.t) && p.t.length > 0 && p.t.every(function (v) { return typeof v === "number" && isFinite(v); }); }
   function cleanProg(o) { // keep only well-formed entries, newest first, at most PMAX of them
     var out = { d: {}, last: null, at: 0 };
@@ -23535,6 +23542,7 @@ RH.CHAPTERS = [
     try { localStorage.setItem(KEY + "-now", JSON.stringify({ level: LEVELS[level].id, seed: seed, t: t })); } catch (e) {}
     if (!strokes.length) return;
     var id = LEVELS[level].id, done = strokes.every(function (_, i) { return placed(i); }), old = PROG.d[id], had = goodP(old);
+    if (freshId === id) return;                                         // Dec 2: a drawing she just reset takes no saved spot until she moves a line
     if (!moved && !had) return;                                         // a drawing only counts as half-done once she has touched it
     var now = moved ? Date.now() : (old.at || 1);                       // just opening the game does not make an old place look newer than one from her other device
     if (done) { PROG.d[id] = { done: true, at: now }; if (PROG.last === id) PROG.last = null; }   // a finished picture starts fresh next time
@@ -23858,7 +23866,7 @@ RH.CHAPTERS = [
   function endDrag(e) {
     if (!drag || e.pointerId !== drag.id) return;
     drag = null;
-    moved = true; moves++;
+    moved = true; moves++; freshId = null;
     if (together()) snapAll(); else settle(sel, px(16, sel));
     update();
     saveNow();
@@ -23868,7 +23876,15 @@ RH.CHAPTERS = [
 
   /* ---------- buttons and keys ---------- */
   $("next").addEventListener("click", function () { moved = true; moves++; load((level + 1) % LEVELS.length, false); });
-  $("again").addEventListener("click", function () { load(level, true); });
+  // Dec 2: Reset = three taps (Reset -> Tap 2 more -> Tap 1 more -> a fresh scramble of this drawing); it goes back to "Reset" after 3 seconds
+  var rTaps = 0, rTimer = 0, rBtn = $("again");
+  function rClear() { rTaps = 0; clearTimeout(rTimer); rBtn.textContent = "Reset"; rBtn.classList.remove("arm"); }
+  rBtn.addEventListener("click", function () {
+    rTaps++; clearTimeout(rTimer);
+    if (rTaps >= 3) { rClear(); var rid = LEVELS[level].id; if (PROG.d[rid]) { delete PROG.d[rid]; if (PROG.last === rid) PROG.last = null; progStore(); } freshId = rid; moved = true; moves++; load(level, true); return; }   // Reset frees this drawing's saved spot
+    rBtn.textContent = "Tap " + (3 - rTaps) + " more"; rBtn.classList.add("arm");
+    rTimer = setTimeout(rClear, 3000);
+  });
   $("count").addEventListener("click", function () { showCount = !showCount; save(); update(); });
   /* ---------- the Color button (a sample): gold, rainbow, shimmering, or a new color each time ---------- */
   var COLOR_MODES = ["Gold", "Rainbow", "Shimmer", "New colors"], CYC = ["#ff6fb5", "#6dff8e", "#5ad7ff", "#b48cff", "#ff9a3d", "#ff5a7a", "#7cf2e0"], cyc = 0, colorMode = 1;
@@ -23947,7 +23963,7 @@ RH.CHAPTERS = [
       t[sel] += (e.key === "ArrowRight" ? 1 : -1) * px(3, sel);
       if (together()) snapAll(); else settle(sel, px(4, sel));
       update();
-      saveNow();
+      freshId = null; saveNow();
       e.preventDefault();
     } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       select((sel + (e.key === "ArrowDown" ? 1 : strokes.length - 1)) % strokes.length);
