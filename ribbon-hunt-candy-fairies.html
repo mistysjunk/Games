@@ -26958,16 +26958,29 @@ RH.CHAPTERS = [
     if (!dx && !dy) return pts;
     return pts.map(function (p) { return [p[0] + dx, p[1] + dy]; });
   }
+  var RUNS_CACHE = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+  function runsPrep(H, Lt) { // Dec 4: hidden parts merged + sorted once per line, so long busy lines stay quick on the iPad
+    var c = RUNS_CACHE && RUNS_CACHE.get(H); if (c && c.Lt === Lt) return c;
+    var iv = H.map(function (h) { return [h[0], h[1]]; }).sort(function (x, y) { return x[0] - y[0]; }), m = [];
+    iv.forEach(function (h) { if (m.length && h[0] <= m[m.length - 1][1] + 0.25) { if (h[1] > m[m.length - 1][1]) m[m.length - 1][1] = h[1]; } else m.push([h[0], h[1]]); }); // slivers under 0.25 between hidden parts can't be seen: join them
+    var bs = []; m.forEach(function (h) { bs.push(h[0], h[1]); });
+    c = { Lt: Lt, m: m, bs: bs }; if (RUNS_CACHE) RUNS_CACHE.set(H, c); return c;
+  }
+  function lowB(arr, v) { var lo = 0, hi = arr.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (arr[mid] <= v) lo = mid + 1; else hi = mid; } return lo; }
   function runsOf(pts, H, Lt) { // split a line into the parts that show and the parts that are hidden
-    var u = pts.u, vis = [], hid = [], run = null, was = null;
-    function off(x) { x = ((x % Lt) + Lt) % Lt; for (var k = 0; k < H.length; k++) if (x > H[k][0] && x < H[k][1]) return true; return false; }
+    var u = pts.u, vis = [], hid = [], run = null, was = null, P = runsPrep(H, Lt), M = P.m, BS = P.bs;
+    function off(x) { x = ((x % Lt) + Lt) % Lt; var lo = 0, hi = M.length - 1, k = -1; while (lo <= hi) { var mid = (lo + hi) >> 1; if (M[mid][0] < x) { k = mid; lo = mid + 1; } else hi = mid - 1; } return k >= 0 && x < M[k][1]; }
     for (var i = 1; i < pts.length; i++) {
       var ua = u[i - 1], ub = u[i], a = pts[i - 1], b = pts[i], ks = [ua];
-      H.forEach(function (h) { [h[0], h[1]].forEach(function (E) { var k = Math.ceil((ua - E) / Lt), v = E + k * Lt; if (v > ua && v < ub) ks.push(v); }); });
-      ks.sort(function (x, y) { return x - y; }); ks.push(ub);
-      function at(v) { var w = ub > ua ? (v - ua) / (ub - ua) : 0; return [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w]; }
+      if (ub > ua && BS.length) {
+        for (var base = Math.floor(ua / Lt) * Lt; base < ub; base += Lt) {
+          for (var t = lowB(BS, ua - base); t < BS.length; t++) { var v = BS[t] + base; if (v >= ub) break; if (v > ua) ks.push(v); }
+        }
+      }
+      ks.push(ub);
       for (var j = 1; j < ks.length; j++) {
-        var now = off((ks[j - 1] + ks[j]) / 2), q0 = at(ks[j - 1]), q1 = at(ks[j]);
+        var w0 = ub > ua ? (ks[j - 1] - ua) / (ub - ua) : 0, w1 = ub > ua ? (ks[j] - ua) / (ub - ua) : 0;
+        var now = off((ks[j - 1] + ks[j]) / 2), q0 = [a[0] + (b[0] - a[0]) * w0, a[1] + (b[1] - a[1]) * w0], q1 = [a[0] + (b[0] - a[0]) * w1, a[1] + (b[1] - a[1]) * w1];
         if (now !== was || !run) { if (run) (was ? hid : vis).push(run); run = [q0]; was = now; }
         run.push(q1);
       }
