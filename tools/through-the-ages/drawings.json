@@ -1,0 +1,5 @@
+[{"mk":"TA_FLAPPER","name":"The Flapper Fairies","json":"t1.json","seed":2301},
+ {"mk":"TA_HOLLYWOOD","name":"The Hollywood Glamour Fairies","json":"t2.json","seed":2302},
+ {"mk":"TA_LAVALAMP","name":"The Lava Lamp Record Player","json":"t3.json","seed":2303},
+ {"mk":"TA_SHOWGIRLS","name":"The Las Vegas Showgirl Fairies","json":"t4.json","seed":2304},
+ {"mk":"TA_MOD","name":"The Mod Beauty Wonderland","json":"t5.json","seed":2305}]
