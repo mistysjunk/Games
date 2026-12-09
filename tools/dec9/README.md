@@ -3,3 +3,4 @@ Added 5 traced ChatGPT pictures with the Through the Ages tools (../through-the-
 - Through the Ages 6-7: Hairspray Salon Fairies, Mod Nail Polish Fairies (k 506-507, seeds 2306-2307)
 - Candy Fairies chapter 1 #30-32: Giant Gumball Machine, Cotton Candy Cart, Chocolate Box Ballerinas (k 455-457, seeds 2911-2913, in cf-25-34.js)
 `add5.py` (run from tools/through-the-ages) did the adding.
+- Fairy Boutique #23-24: Mod Polka-Dot Purse, Bow Purse Treasures (k 423-424, seeds 2311-2312, in fb-21-30.js) via add_fb.py
