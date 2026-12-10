@@ -2,7 +2,7 @@
    Every game file is saved on the device the first time it is opened online.
    After that the game opens straight from the device (no Wi-Fi needed), and when online
    it quietly checks for a newer copy, so updates show up the next time the game is opened. */
-var CACHE = "my-games-17";
+var CACHE = "my-games-18";
 var FILES = ["./", "icon-my-games-180.png", "icon-my-games-192.png", "icon-my-games-512.png", "icon-rainbow-ribbons-180.png", "icon-rainbow-ribbons-192.png", "icon-rainbow-ribbons-512.png", "index.html", "my-games.webmanifest", "rainbow-ribbons.html", "rainbow-ribbons.webmanifest", "icon-ribbon-hunt-candy-fairies-180.png", "icon-ribbon-hunt-candy-fairies-192.png", "icon-ribbon-hunt-candy-fairies-512.png", "ribbon-hunt-candy-fairies.html", "ribbon-hunt-candy-fairies.webmanifest", "icon-fairy-boutique-180.png", "icon-fairy-boutique-192.png", "icon-fairy-boutique-512.png", "fairy-boutique.html", "fairy-boutique.webmanifest", "icon-fairytales-180.png", "icon-fairytales-192.png", "icon-fairytales-512.png", "fairytales.html", "fairytales.webmanifest", "icon-ribbon-hunt-through-the-ages-180.png", "icon-ribbon-hunt-through-the-ages-192.png", "icon-ribbon-hunt-through-the-ages-512.png", "ribbon-hunt-through-the-ages.html", "ribbon-hunt-through-the-ages.webmanifest"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
