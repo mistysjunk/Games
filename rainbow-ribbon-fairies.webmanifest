@@ -1,0 +1,22 @@
+{
+ "name": "Rainbow Ribbon Fairies",
+ "short_name": "Rainbow Fairies",
+ "start_url": "rainbow-ribbon-fairies.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#080b26",
+ "theme_color": "#080b26",
+ "icons": [
+  {
+   "src": "icon-rainbow-ribbon-fairies-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-rainbow-ribbon-fairies-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
