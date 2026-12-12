@@ -315,6 +315,7 @@ button:hover { border-color: var(--text-soft); }
     <button type="button" id="lmode" hidden>Lines: Own colors</button>
   </div>
   <div class="hud tr">
+    <button type="button" id="scram" hidden aria-label="Scramble this drawing to play it again">Scramble</button>
     <button type="button" id="next">Next</button>
   </div>
   <div class="bottom">
@@ -18004,6 +18005,13 @@ RH.CHAPTERS = [
   var LINE_MODES = ["Gray", "Own colors", "Few colors", "Rainbow", "Drawing's color"], lineMode = 1;
   var OWN = ["#ff6fb5", "#6dff8e", "#5ad7ff", "#b48cff", "#ff9a3d", "#ffd35c", "#ff5a7a", "#7cf2e0", "#c6f24e"], FEW = ["#ff6fb5", "#5ad7ff", "#6dff8e"];
   var level = 0, strokes = [], t = [], shown = [], sel = 0, cur = [], vis = [], groups = [], tileEls = [];
+  /* Dec 12: a drawing she already found opens finished. Scramble (or Reset) takes its Found mark away until she finishes it again.
+     gone = when she last scrambled or reset each drawing, when = when she last finished it; the newer one wins, on every device */
+  var gone = {}, when = {};
+  function mergeT(a, b) { if (b && typeof b === "object") Object.keys(b).forEach(function (k) { var v = +b[k]; if (v > 0 && isFinite(v) && v > (a[k] || 0)) a[k] = v; }); return a; }
+  function wins(id) { return (gone[id] || 0) > (when[id] || 0); }
+  function dropGone() { var n = 0; Object.keys(solved).forEach(function (id) { if (wins(id)) { delete solved[id]; n++; } }); return n; }
+  function unfind(id) { if (!solved[id]) return; delete solved[id]; gone[id] = Date.now(); }
   var solved = {}, tipDone = false, seed = 1, showCount = false, openChapter = null, foundAll = 0;
   var complete = false, wasComplete = false, drag = null, raf = 0, reduce = false;
   var rotated = false, SW = 800, SH = 400;
@@ -18015,7 +18023,7 @@ RH.CHAPTERS = [
   var SVGNS = "http://www.w3.org/2000/svg";
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ solved: Object.keys(solved), level: LEVELS[level].id, tip: tipDone, count: showCount })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ solved: Object.keys(solved), level: LEVELS[level].id, tip: tipDone, count: showCount, gone: gone, when: when })); } catch (e) {}
     cloudSave();
   }
   /* ---------- Found marks also kept in her Claude account (a private spot only she can read), because the phone's storage can be cleared when the app closes ---------- */
@@ -18024,7 +18032,7 @@ RH.CHAPTERS = [
     if (!cloud) return;
     clearTimeout(cloudT);
     cloudT = setTimeout(function () {
-      var d = { solved: Object.keys(solved).sort(), level: LEVELS[level].id, tip: tipDone, count: showCount }, js = JSON.stringify(d);
+      var d = { solved: Object.keys(solved).sort(), level: LEVELS[level].id, tip: tipDone, count: showCount, gone: gone, when: when }, js = JSON.stringify(d);
       if (js === cloudLast) return;                                   // only write when something changed
       cloudLast = js;
       try { cloud.set(d).catch(function () { cloudLast = ""; }); } catch (e) {}
@@ -18048,17 +18056,19 @@ RH.CHAPTERS = [
   function cloudPull(doc) { // bring back any Found marks made on her other device
     return doc.get().then(function (snap) {
       var d = snap && snap.exists ? snap.data() : null, added = 0;
-      if (d && Array.isArray(d.solved)) d.solved.forEach(function (id) { if (typeof id === "string" && !solved[id]) { solved[id] = true; added++; } });
+      if (d) { mergeT(gone, d.gone); mergeT(when, d.when); }
+      if (d && Array.isArray(d.solved)) d.solved.forEach(function (id) { if (typeof id === "string" && !solved[id] && !wins(id)) { solved[id] = true; added++; } });
+      var lost = dropGone();   // Dec 12: a drawing scrambled on her other device counts as unsolved here too
       if (d && d.tip) tipDone = true;
       cloud = doc;
-      if (added) { try { localStorage.setItem(KEY, JSON.stringify({ solved: Object.keys(solved), level: LEVELS[level].id, tip: tipDone, count: showCount })); } catch (e) {} renderTiles(); update(); }
+      if (added || lost) { try { localStorage.setItem(KEY, JSON.stringify({ solved: Object.keys(solved), level: LEVELS[level].id, tip: tipDone, count: showCount, gone: gone, when: when })); } catch (e) {} renderTiles(); update(); }
       cloudSave();
     });
   }
   function cloudFlush() { // send the Found marks straight away when she leaves the game
     if (!cloud) return;
     clearTimeout(cloudT);
-    var d = { solved: Object.keys(solved).sort(), level: LEVELS[level].id, tip: tipDone, count: showCount }, js = JSON.stringify(d);
+    var d = { solved: Object.keys(solved).sort(), level: LEVELS[level].id, tip: tipDone, count: showCount, gone: gone, when: when }, js = JSON.stringify(d);
     if (js === cloudLast) return;
     cloudLast = js;
     try { cloud.set(d).catch(function () { cloudLast = ""; }); } catch (e) {}
@@ -18146,6 +18156,7 @@ RH.CHAPTERS = [
     Object.keys(CAME).forEach(function (id) { solved[id] = true; });
     try {
       var d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (d) { mergeT(gone, d.gone); mergeT(when, d.when); }
       if (d && Array.isArray(d.solved)) d.solved.forEach(function (id) { if (typeof id === "string") solved[id] = true; });   // keep every Found mark, even for a drawing that did not load this time
       if (d && INDEX[d.level] !== undefined) level = INDEX[d.level];
       if (d && d.tip) tipDone = true;
@@ -18225,7 +18236,8 @@ RH.CHAPTERS = [
     var pv = !scramble && !useSeed && goodP(PROG.d[LEVELS[li].id]) ? PROG.d[LEVELS[li].id] : null;   // a drawing she left half-done carries on where she left it
     seed = useSeed || (pv ? pv.seed : Math.floor(Math.random() * 4294967296)); // otherwise a fresh scramble every time
     strokes = build(li, seed);
-    t = strokes.map(function (st) { return st.start; }); // always start scrambled, so a picture is never shown before it is made
+    t = strokes.map(function (st) { return st.start; }); // a drawing not found yet starts scrambled, so a picture is never shown before it is made
+    if (!pv && !scramble && !useSeed && solved[LEVELS[li].id]) t = strokes.map(function (st) { return st.t0; });   // Dec 12: a drawing she already found opens finished; Scramble plays it again
     if (pv && pv.t.length === t.length) t = pv.t.slice();
     shown = t.slice();
     cur = [];
@@ -18320,9 +18332,11 @@ RH.CHAPTERS = [
     $("count").textContent = showCount ? "Hide count" : "Show count";
     $("name").textContent = complete ? LEVELS[level].name : ""; // the name only exists once the picture is made
     $("next").classList.toggle("lit", complete);
+    $("scram").hidden = !complete;
     tip.hidden = tipDone;
     if (complete && !wasComplete) {
       solved[LEVELS[level].id] = true;
+      when[LEVELS[level].id] = Date.now();
       live.textContent = "Picture complete: " + LEVELS[level].name + ".";
       renderTiles();
       save();
@@ -18473,10 +18487,11 @@ RH.CHAPTERS = [
   function rClear() { rTaps = 0; clearTimeout(rTimer); rBtn.textContent = "Reset"; rBtn.classList.remove("arm"); }
   rBtn.addEventListener("click", function () {
     rTaps++; clearTimeout(rTimer);
-    if (rTaps >= 3) { rClear(); moved = true; moves++; load(level, true); return; }
+    if (rTaps >= 3) { rClear(); moved = true; moves++; unfind(LEVELS[level].id); load(level, true); return; }   // Dec 12: its Found mark goes away until she finishes it again
     rBtn.textContent = "Tap " + (3 - rTaps) + " more"; rBtn.classList.add("arm");
     rTimer = setTimeout(rClear, 3000);
   });
+  $("scram").addEventListener("click", function () { moved = true; moves++; rClear(); unfind(LEVELS[level].id); load(level, true); });   // Dec 12: one tap; the Found mark goes away until she finishes it again
   $("count").addEventListener("click", function () { showCount = !showCount; save(); update(); });
   /* ---------- the Color button (a sample): gold, rainbow, shimmering, or a new color each time ---------- */
   var COLOR_MODES = ["Gold", "Rainbow", "Shimmer", "New colors"], CYC = ["#ff6fb5", "#6dff8e", "#5ad7ff", "#b48cff", "#ff9a3d", "#ff5a7a", "#7cf2e0"], cyc = 0, colorMode = 1;
@@ -18521,11 +18536,12 @@ RH.CHAPTERS = [
     restore();
     data = data || {};
     if (Array.isArray(data.solved)) data.solved.forEach(function (id) { if (typeof id === "string") solved[id] = true; });
+    dropGone();
     if (INDEX[data.level] !== undefined) level = INDEX[data.level];
     var now = null;
     try { now = JSON.parse(localStorage.getItem(KEY + "-now") || "null"); } catch (e) {}
     function fits(s) { return !!s && s.level === LEVELS[level].id && s.seed > 0 && Array.isArray(s.t) && s.t.every(function (v) { return typeof v === "number" && isFinite(v); }); }
-    if (!Object.keys(PROG.d).length && now && goodP(now) && INDEX[now.level] !== undefined) { PROG.d[now.level] = { seed: now.seed, t: now.t.slice(), at: 1 }; PROG.last = now.level; }   // carry over the one saved place from before Oct 26
+    if (!Object.keys(PROG.d).length && now && goodP(now) && INDEX[now.level] !== undefined && !solved[now.level]) { PROG.d[now.level] = { seed: now.seed, t: now.t.slice(), at: 1 }; PROG.last = now.level; }   // carry over the one saved place from before Oct 26
     if (!fits(data) && PROG.last && INDEX[PROG.last] !== undefined && goodP(PROG.d[PROG.last])) level = INDEX[PROG.last];   // open on the drawing she was last working on
     var keep = fits(data) ? data : null; // the game in progress handed over by the app when it updates the page
     layout();
