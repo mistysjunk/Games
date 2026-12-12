@@ -27366,11 +27366,11 @@ RH.CHAPTERS = [
     stage.classList.remove("solved");
     $("name").textContent = "";
     level = li;
-    var pv = !scramble && !useSeed && goodP(PROG.d[LEVELS[li].id]) ? PROG.d[LEVELS[li].id] : null;   // a drawing she left half-done carries on where she left it
+    var pv = !scramble && !useSeed && !solved[LEVELS[li].id] && goodP(PROG.d[LEVELS[li].id]) ? PROG.d[LEVELS[li].id] : null;   // a drawing she left half-done carries on where she left it
     seed = useSeed || (pv ? pv.seed : Math.floor(Math.random() * 4294967296)); // otherwise a fresh scramble every time
     strokes = build(li, seed);
     t = strokes.map(function (st) { return st.start; }); // a drawing not found yet starts scrambled, so a picture is never shown before it is made
-    if (!pv && !scramble && !useSeed && solved[LEVELS[li].id]) t = strokes.map(function (st) { return st.t0; });   // Dec 12: a drawing she already found opens finished; Scramble plays it again
+    if (!pv && !scramble && !useSeed && solved[LEVELS[li].id]) t = strokes.map(function (st) { return st.t0; });   // Dec 12: a drawing she already found opens finished (even if an old half-done place was saved for it); Scramble plays it again
     if (pv && pv.t.length === t.length) t = pv.t.slice();
     shown = t.slice();
     cur = [];

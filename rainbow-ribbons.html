@@ -2611,7 +2611,7 @@ try { localStorage.removeItem("rainbow-ribbons-v1-color"); localStorage.removeIt
     var now = null;
     try { now = JSON.parse(localStorage.getItem(KEY + "-now") || "null"); } catch (e) {}
     function fits(s) { return !!s && s.level === LEVELS[level].id && s.seed > 0 && Array.isArray(s.t) && s.t.every(function (v) { return typeof v === "number" && isFinite(v); }); }
-    var keep = fits(data) ? data : fits(now) ? now : null; // the game in progress: from the app if it handed one over, otherwise from the last save on this phone
+    var keep = fits(data) ? data : fits(now) && !solved[now.level] ? now : null;   // Dec 12: a found drawing opens finished, not where an old scrambled place was saved // the game in progress: from the app if it handed one over, otherwise from the last save on this phone
     layout();
     load(level, false, keep ? keep.seed : 0);
     if (keep && keep.t.length === t.length) { t = keep.t.slice(); shown = t.slice(); wasComplete = false; paint(0, true); update(); saveNow(); } // same drawing with the same number of lines: put every line back where it was
