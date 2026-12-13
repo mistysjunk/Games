@@ -9,3 +9,4 @@
 - Dec 13: added The Record Player Dance (rrf-record), The Showgirl Diamond Fairies (rrf-showgirl), The Bow Perfume Fairy (rrf-bowperfume), 5 lines each, from her simple ChatGPT pictures.
 - Dec 13: all 19 original Rainbow Ribbons pictures are now 5 lines (the 7- and 10-line ones regrouped in rr-five-lines.js; same ids).
 - Dec 13: added The Dandelion Wish Fairies (rrf-dandelion) and The Sweet Pea Pod Fairies (rrf-peapod), 5 lines each.
+- Dec 13: Dandelion and Sweet Pea drawings replaced with her simpler ChatGPT picture (split in half), same ids.
