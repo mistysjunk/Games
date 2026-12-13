@@ -4,3 +4,4 @@
 - Run: python3 ten_lines.py B3_LIPSTICK.json RRF_LIPSTICK.json 5   (last number = how many lines; Dec 13 she chose 5. Every visible piece kept, regrouped with hidden joins, no tricky lines)
 - Paste into rainbow-ribbons.html as RH.art.RRF_... in the rrf-fairies script, and add it to the end of the "Fairies" chapter with a new id (rrf-...).
 - Done so far: The Giant Jewelled Lipstick (rrf-lipstick), 5 lines.
+- Dec 13: traced pictures: python3 trace.py picture.png out.json, then ten_lines.py out.json art.json 5. First one: The Daydreaming Flower Fairy (rrf-daydream), from her simpler ChatGPT picture.
