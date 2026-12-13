@@ -7,3 +7,4 @@
 - Dec 13: traced pictures: python3 trace.py picture.png out.json, then ten_lines.py out.json art.json 5. First one: The Daydreaming Flower Fairy (rrf-daydream), from her simpler ChatGPT picture.
 - Dec 13: The Little Lipstick Fairy (rrf-lipstick-fairy), 5 lines, from her bold simple ChatGPT picture (trace.py min bit 12). Simple bold pictures work best.
 - Dec 13: added The Record Player Dance (rrf-record), The Showgirl Diamond Fairies (rrf-showgirl), The Bow Perfume Fairy (rrf-bowperfume), 5 lines each, from her simple ChatGPT pictures.
+- Dec 13: all 19 original Rainbow Ribbons pictures are now 5 lines (the 7- and 10-line ones regrouped in rr-five-lines.js; same ids).
