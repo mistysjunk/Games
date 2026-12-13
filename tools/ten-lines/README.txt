@@ -1,6 +1,6 @@
 10-line copies for the Rainbow Ribbons "Fairies" chapter (started Dec 13, 2026)
 - The original 140-line drawings in Fairy Boutique, Candy Fairies and Rainbow Ribbon Fairies are NOT changed. These are added copies.
 - Get a drawing's lines: open the game page in a browser and run RH.make["B3_LIPSTICK"]() (the "make" name is on each drawing in RH.CHAPTERS); save the result as JSON.
-- Run: python3 ten_lines.py B3_LIPSTICK.json RRF_LIPSTICK.json   (every visible piece kept, regrouped into 10 lines with hidden joins)
+- Run: python3 ten_lines.py B3_LIPSTICK.json RRF_LIPSTICK.json 5   (last number = how many lines; Dec 13 she chose 5. Every visible piece kept, regrouped with hidden joins, no tricky lines)
 - Paste into rainbow-ribbons.html as RH.art.RRF_... in the rrf-fairies script, and add it to the end of the "Fairies" chapter with a new id (rrf-...).
-- Done so far: The Giant Jewelled Lipstick (rrf-lipstick).
+- Done so far: The Giant Jewelled Lipstick (rrf-lipstick), 5 lines.
