@@ -5,6 +5,7 @@ import cv2, numpy as np
 from skimage.morphology import skeletonize
 
 img = cv2.imread(sys.argv[1], cv2.IMREAD_GRAYSCALE)
+MINPX = float(sys.argv[3]) if len(sys.argv) > 3 else 6
 h, w = img.shape
 ink = img < 140
 ink = cv2.morphologyEx(ink.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)).astype(bool)
@@ -52,7 +53,7 @@ def plen(p): return sum(math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])
 s = 100.0 / max(w, h); oy = (100 - h * s) / 2; ox = (100 - w * s) / 2
 strokes = []
 for p in paths:
-    if plen(p) < 6: continue          # specks from the scan
+    if plen(p) < MINPX: continue      # specks from the scan (bigger number = less fine detail)
     q = rdp(smooth(smooth(p)), 0.7)
     strokes.append({"pts": [[round(x * s + ox, 3), round(y * s + oy, 3)] for x, y in q], "hide": [], "mode": "hide"})
 json.dump({"strokes": strokes}, open(sys.argv[2], "w"))

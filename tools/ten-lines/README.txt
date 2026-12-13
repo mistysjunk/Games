@@ -5,3 +5,4 @@
 - Paste into rainbow-ribbons.html as RH.art.RRF_... in the rrf-fairies script, and add it to the end of the "Fairies" chapter with a new id (rrf-...).
 - Done so far: The Giant Jewelled Lipstick (rrf-lipstick), 5 lines.
 - Dec 13: traced pictures: python3 trace.py picture.png out.json, then ten_lines.py out.json art.json 5. First one: The Daydreaming Flower Fairy (rrf-daydream), from her simpler ChatGPT picture.
+- Dec 13: The Little Lipstick Fairy (rrf-lipstick-fairy), 5 lines, from her bold simple ChatGPT picture (trace.py min bit 12). Simple bold pictures work best.
