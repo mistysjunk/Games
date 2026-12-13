@@ -297,7 +297,7 @@ button:hover { border-color: var(--text-soft); }
     <button type="button" id="next">Next</button>
   </div>
   <div class="bottom">
-    <p id="status">Animals · 1 of 6</p>
+    <p id="status">1 of 19</p>
     <p class="tip" id="tip">Touch a line, then swipe anywhere, left or right, until it finds its place in the picture.</p>
   </div>
   <p class="hud br name" id="name" aria-hidden="true"></p>
@@ -1830,7 +1830,7 @@ var RH = (function () {
 /* Rainbow Ribbons — the chapter list. Add each new drawing to the end of its chapter. Never change an id (Found marks are kept by id). */
 RH.VERSION = 6;
 RH.CHAPTERS = [
-  { name: "Animals", items: [
+  { name: "", items: [   /* Dec 13: no chapter name (she asked for "Animals" to be removed everywhere) */
     /* Nov 15: extra-easy pictures at the start — 5-line animals and foods mixed together, then three 7-line animals */
     { id: "rr-bunny-5", name: "Bunny with a Heart", hue: "P", art: RH.art.RR_BUNNY5 },
     { id: "rr-burger-5", name: "Burger and Fries", hue: "O", art: RH.art.RR_BURGER5 },
@@ -2357,7 +2357,7 @@ try { localStorage.removeItem("rainbow-ribbons-v1-color"); localStorage.removeIt
     stage.classList.toggle("slim", !!LEVELS[level].slim); // dainty pictures use thinner lines
     stage.classList.toggle("wisp", !!LEVELS[level].wisp); // and a few use finer lines still
     var here = LEVELS[level], chapter = CHAPTERS[here.chapter];
-    $("status").textContent = chapter.name + " \u00b7 " + (here.spot + 1) + " of " + chapter.items.length +
+    $("status").textContent = (chapter.name ? chapter.name + " \u00b7 " : "") + (here.spot + 1) + " of " + chapter.items.length +
       (showCount ? "  \u00b7  " + count + " of " + strokes.length + " lines in place" : "");
     $("count").textContent = showCount ? "Hide count" : "Show count";
     $("name").textContent = complete ? LEVELS[level].name : ""; // the name only exists once the picture is made
@@ -2398,6 +2398,7 @@ try { localStorage.removeItem("rainbow-ribbons-v1-color"); localStorage.removeIt
         card.id = "chapter-" + (ci + 1);
         title.className = "title";
         title.textContent = ch.name;
+        title.hidden = !ch.name;   // a chapter with no name shows just its count
         progress.className = "progress";
         card.appendChild(title);
         card.appendChild(progress);
@@ -2405,7 +2406,7 @@ try { localStorage.removeItem("rainbow-ribbons-v1-color"); localStorage.removeIt
         chaptersEl.appendChild(card);
         grid.className = "tiles";
         grid.setAttribute("role", "group");
-        grid.setAttribute("aria-label", ch.name);
+        grid.setAttribute("aria-label", ch.name || "Drawings");
         grid.hidden = true;
         tiles.appendChild(grid);
         ch.cardEl = card;
@@ -2430,10 +2431,10 @@ try { localStorage.removeItem("rainbow-ribbons-v1-color"); localStorage.removeIt
         if (solved[d.id]) {
           got++;
           b.innerHTML = '<span>' + (k + 1) + '</span><span class="got">Found</span>';
-          b.setAttribute("aria-label", ch.name + " drawing " + (k + 1) + ", found");
+          b.setAttribute("aria-label", (ch.name ? ch.name + " drawing " : "Drawing ") + (k + 1) + ", found");
         } else {
           b.textContent = String(k + 1);
-          b.setAttribute("aria-label", ch.name + " drawing " + (k + 1) + ", not found yet");
+          b.setAttribute("aria-label", (ch.name ? ch.name + " drawing " : "Drawing ") + (k + 1) + ", not found yet");
         }
         if (i === level) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
       });
@@ -2447,7 +2448,7 @@ try { localStorage.removeItem("rainbow-ribbons-v1-color"); localStorage.removeIt
   }
   function panelHead() { // the top line of the Drawings screen: everything, or just the chapter that is open
     var ch = openChapter === null ? null : CHAPTERS[openChapter];
-    $("panel-title").textContent = ch ? ch.name : "Drawings";
+    $("panel-title").textContent = ch && ch.name ? ch.name : "Drawings";
     $("found").textContent = ch ? ch.got + " of " + ch.items.length + " found" : foundAll + " of " + LEVELS.length + " found";
     $("back").hidden = !ch;
   }
