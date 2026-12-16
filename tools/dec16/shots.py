@@ -13,6 +13,6 @@ with sync_playwright() as p:
     pg.get_by_text('Close',exact=True).first.click(); pg.wait_for_timeout(500)
     n=pg.evaluate("__go(0,true)")[0]
     for i in range(n):
-        if i==24: pg.evaluate(f"__go({i},false)"); pg.wait_for_timeout(700); pg.screenshot(path='/home/claude/work/shots/scr.png')
+        if i==29: pg.evaluate(f"__go({i},false)"); pg.wait_for_timeout(700); pg.screenshot(path='/home/claude/work/shots/scr.png')
         print(i+1,pg.evaluate(f"__go({i},true)"),flush=True); pg.wait_for_timeout(700); pg.screenshot(path=f'/home/claude/work/shots/{i+1:02d}.png')
     print('errors',er); b.close()
