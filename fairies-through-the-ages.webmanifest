@@ -1,0 +1,22 @@
+{
+ "name": "Fairies Through the Ages",
+ "short_name": "Fairies Ages",
+ "start_url": "fairies-through-the-ages.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#080b26",
+ "theme_color": "#080b26",
+ "icons": [
+  {
+   "src": "icon-fairies-through-the-ages-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-fairies-through-the-ages-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
