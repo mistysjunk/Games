@@ -25,11 +25,17 @@ class Enc:
 def plen(p): return sum(math.hypot(p[i][0] - p[i-1][0], p[i][1] - p[i-1][1]) for i in range(1, len(p)))
 
 def cuts_for(lines, seed):
+    for mn in (30, 26, 23, 20, 17, 14):   # Dec 18: simpler pictures have shorter lines, so step down to the next-longest ones
+        try: return cuts_min(lines, seed, mn)
+        except AssertionError: pass
+    raise AssertionError('too few long lines')
+
+def cuts_min(lines, seed, mn):
     rnd = random.Random(seed)
     cand = []
     for i, (thin, ps) in enumerate(lines):
         tot = sum(plen(p) for p in ps)  # visible length (joins add hidden length, autoCutW slides onto visible parts)
-        if tot > 30: cand.append((i, tot, ps))
+        if tot > mn: cand.append((i, tot, ps))
     # spread over the picture: pick from different areas
     cand.sort(key=lambda c: (round(sum(sum(q[0] for q in p) / len(p) for p in c[2]) / len(c[2]) / 25), rnd.random()))
     rnd.shuffle(cand)
