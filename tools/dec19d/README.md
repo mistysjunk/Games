@@ -1,0 +1,5 @@
+# Dec 19 2026 (d) 11 drawings: 9 in Candy Fairies (now 20), new chapter 1970s Fairies in Fairies Through the Ages (1), 1 in Fairy Boutique (now 34)
+Fastest way so far, use it from now on. trace11.py and sheet.py are in dec19c. base.py = hair box and face box of each fairy; fg.py PREFIX names... = zoomed face grids to read points from; eyes.py = Y() one open eye (lid, lower lid, iris arc, lashes), R() earring, FL() hair flower, dots() gumdrop sugar, W() wipe; closed eyes are left to the tracer. go2.sh names... runs it all.
+add_dec19d.py did the adding (already run, do not run again).
+Candy u1-u9: Giant Lollipop Treats, Gumball Globe Fairies, Cotton Candy Swing, Cotton Candy Castle, Storybook Candy Path, Gumball Kiss Fairies, Lollipop Shop Fairies, Candy Jar Shop, Big Gumball Fairies (k 466-474, seeds 2922-2930). Ages v1: Disco Ball Fairies (k 619, seed 2419). Boutique w1: Lipstick and Compact Fairies (k 445, seed 2333).
+Next free: Candy Fairies k 475, seed 2931. Ages k 620, seed 2420. Fairy Boutique k 446, seed 2334. Rainbow Ribbon Fairies k 545, seed 2345. sw.js cache now my-games-52. Test with dec17/shots.py (full folder paths).
