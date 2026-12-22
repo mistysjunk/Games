@@ -1,0 +1,5 @@
+# Dec 22 2026: 6 drawings in Fairy Boutique (now 40), 1 in 1970s Fairies (now 5), new chapter 1980s Fairies (1) in Fairies Through the Ages (now 29)
+Same quick way as dec19d (trace11.py and sheet.py are in dec19c, fg.py in dec19d; copy to a work folder with the pictures as x1.png...). New: eyes.py AE() finds an open eye from a rough spot and redraws it as a lid with the iris hanging under it (do not close the lower lid, it looks startled); MO() redraws a small smiling mouth. Signs with lettering: put a box round the words in "flowers" so crossbars and small letters are kept.
+add_dec22.py did the adding (already run, do not run again).
+Boutique x1-x6: Bubble Bath Room, Beauty Table, Beauty Boutique, Powder Bowl, Nail Salon, Perfume Workshop Fairies (k 446-451, seeds 2334-2339). Ages x7 Lava Lamp Lounge Fairies (1970s, k 621, seed 2421), x8 Big Hair Fairies (1980s, k 622, seed 2422).
+Next free: Fairy Boutique k 452, seed 2340. Ages k 623, seed 2423. Candy Fairies k 475, seed 2931. Rainbow Ribbon Fairies k 550, seed 2350. sw.js cache now my-games-54. Test with dec17/shots.py (full folder paths).
