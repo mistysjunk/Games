@@ -11,7 +11,7 @@ with sync_playwright() as p:
         c=b.new_context(viewport={'width':w,'height':hh},has_touch=True,is_mobile=True,device_scale_factor=2); q=c.new_page(); q.on('pageerror',lambda e:er.append(str(e)))
         q.route('**/*',lambda r: r.fulfill(body=s,content_type='text/html') if r.request.url.endswith('g.html') else r.abort())
         q.goto('http://games.test/g.html'); q.wait_for_timeout(600)
-        q.get_by_text('Mermaids').first.click(); q.wait_for_timeout(200); q.locator('.tile:visible').first.click(); q.wait_for_timeout(200)
+        q.get_by_text('Mermaids',exact=True).first.click(); q.wait_for_timeout(200); q.locator('.tile:visible').first.click(); q.wait_for_timeout(200)
         for rnd in range(5):
             q.evaluate('i=>__load(i)',ID); q.wait_for_timeout(150)
             if not rnd: q.screenshot(path=f'{D}/{nm}-{ID}-0.png')

@@ -1870,7 +1870,7 @@ RH.art.MM_PEARL3 = {"strokes":[{"pts":[[6.999,78.158],[5.827,78.162],[4.525,78.3
 </script>
 <script>/* rr-chapters.js */
 /* Rainbow Ribbons — the chapter list. Add each new drawing to the end of its chapter. Never change an id (Found marks are kept by id). */
-RH.VERSION = 8;
+RH.VERSION = 9;
 RH.CHAPTERS = [
   { name: "", items: [   /* Dec 13: no chapter name (she asked for "Animals" to be removed everywhere) */
     /* Nov 15: extra-easy pictures at the start — 5-line animals and foods mixed together, then three 7-line animals */
@@ -1915,9 +1915,11 @@ RH.CHAPTERS = [
     { id: "mc-peapod", name: "The Sweet Pea Pod Fairies", hue: "L", art: RH.art.MC_PEAPOD, k: 32, easy: true },
     { id: "mc-daydream", name: "The Daydreaming Flower Fairy", hue: "P", art: RH.art.MC_DAYDREAM, k: 33, easy: true }
   ]},
-  { name: "Mermaids", items: [   /* Dec 26: two samples of the same picture so she can pick 5 or 3 lines */
-    { id: "mm-pearl-5", name: "The Giant Pearl (5 lines)", hue: "C", art: RH.art.MM_PEARL5, k: 34 },
-    { id: "mm-pearl-3", name: "The Giant Pearl (3 lines)", hue: "P", art: RH.art.MM_PEARL3, k: 35, easy: true }
+  { name: "Mermaids", items: [   /* Dec 26: 5 lines, regular play; the 3-line copies are in Mermaids Easy */
+    { id: "mm-pearl-5", name: "The Giant Pearl", hue: "C", art: RH.art.MM_PEARL5, k: 34 }
+  ]},
+  { name: "Mermaids Easy", items: [   /* Dec 26: 3-line copies, easy play like Maci */
+    { id: "mm-pearl-3", name: "The Giant Pearl", hue: "P", art: RH.art.MM_PEARL3, k: 35, easy: true }
   ]}
 ];
 
