@@ -1,0 +1,8 @@
+"""Dec 29 (fourth job): 4 in Fancy Treasures, 4 in Makeup Fairies, 1 in Candy Fairies. Already run, do not run again."""
+import re
+S=open('/home/claude/games/tools/dec28/add_dec28.py').read(); exec(S[:S.index('B=[(')].replace('Dec 28)','Dec 29)'))
+W=G+'tools/dec29d/'   # must stay after the exec line
+f='rainbow-ribbon-fairies.html'; put(f,secof(f,'RR_JEWELBOWL'),'RR_JEWELBOWL','Fancy Treasures',[("RR_DIAMONDRING","rr-diamondring","The Diamond Ring Fairies","V","q1.json",2356,556),("RR_PERFCARRIAGE","rr-perfcarriage","The Perfume Carriage Fairies","P","q3.json",2357,557),("RR_ROYALBALLET","rr-royalballet","The Royal Ballet Fairies","R","q6.json",2358,558),("RR_CROWNCARRIAGE","rr-crowncarriage","The Crown Carriage Fairies","V","q9.json",2359,559)])
+f='fairy-boutique.html'; put(f,secof(f,'B3_CANDYVANITY'),'B3_CANDYVANITY','Makeup Fairies',[("B3_MAKEUPMIRROR","b3-makeupmirror","The Grand Mirror Makeup Fairies","P","q2.json",2359,471),("B3_SHADOWPLAY","b3-shadowplay","The Palette Painting Fairies","R","q4.json",2360,472),("B3_QUEENLIP","b3-queenlip","The Queen's Lipstick Fairies","V","q7.json",2361,473),("B3_PALACEVANITY","b3-palacevanity","The Palace Vanity Fairies","P","q8.json",2362,474)])
+f='ribbon-hunt-candy-fairies.html'; put(f,secof(f,'C1_CRYSTALDISH'),'C1_CRYSTALDISH','Candy Fairies',[("C1_GIANTCUPCAKE","c-giantcupcake","The Giant Cupcake Fairies","R","q5.json",2938,482)])
+w=open(G+'sw.js').read(); w,n=re.subn(r'var CACHE = [^\n]*','var CACHE = "my-games-77";   // Dec 29: 4 in Rainbow Ribbon Fairies, 4 in Fairy Boutique, 1 in Candy Fairies',w); assert n==1; open(G+'sw.js','w').write(w)
