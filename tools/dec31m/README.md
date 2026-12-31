@@ -1,0 +1,7 @@
+# Dec 31 2026 (thirteenth job): 7 new drawings in Rainbow Ribbon Fairies (74)
+add_dec31m.py did the adding (already run, do not run again), at random places, no reshuffle. If she ASKS for a shuffle use THIS copy of shuffle_two.py (Rainbow Ribbon Fairies and Fairy Boutique); NEVER tell her the order. 140 lines, 7 tricky.
+q1 rr-paperdoll k 575 seed 2375, q2 rr-jewelornament k 576 seed 2376, q3 rr-ornamentchest k 577 seed 2377, q4 rr-crystallantern k 578 seed 2378, q5 rr-grandtiara k 579 seed 2379, q6 rr-crystalswan k 580 seed 2380, q7 rr-chandelierdrops k 581 seed 2381. The game and the names are Claude's assumptions; she was told. No pictures are waiting.
+Hair: auto() only helps on really black hair (q2 box 2, q6 box 0, q7 box 0). On hair that is half white it makes a mess, so leave it off there. Beads in the hair: R(). star(..., e=7) when a star prints more than 8 points.
+Next free: Rainbow Ribbon Fairies k 582, seed 2382. Fairy Boutique k 483, seed 2371. Ages k 674, seed 2474. Tales and Magic k 545, seed 2345. Candy Fairies k 486, seed 2942. Rainbow Ribbons k 42. sw.js cache now my-games-97.
+Last RH.make lines: RR_CHANDELIERDROPS, FA_UMBRELLA, C1_BIGGUMBALLS, MT_MESSAGE.
+Tracing steps: ../dec31f/README.md and ../dec31j/README.md. Test with dec17/shots.py (FULL folder paths) and dec22c/keep_test.py. notes.py makes the Hand Off Notes PDF. The backup zip is this whole folder without .git. Next job: read this file first.
