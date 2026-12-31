@@ -1,0 +1,7 @@
+# Dec 31 2026 (seventh job): 2 peacock drawings in Fairies Through the Ages (85), that game in a new random order
+add_dec31g.py did the adding (already run, do not run again). shuffle_ages.py shuffles ONLY that game and keeps look-alikes (feather/showgirl, circus, Avon, phones, ...) from being side by side; run again ONLY if she asks; add any new look-alike ids to AL. NEVER tell her the order. To shuffle every game: ../dec31f/shuffle_all.py.
+q1 fa-peacock k 671 seed 2471 The Peacock Jewel Fairies; q2 fa-peacockfan k 672 seed 2472 The Peacock Fan Fairies. 140 lines, 7 tricky. The game and the names are Claude's assumptions; she was told. No pictures are waiting.
+Tracing: same as ../dec31f/README.md (read it for the steps). New here: near([...]) in eyes.py = only the listed solid black spots (peacock feather eyes) become outlines. A whole-picture `only` box doubles every thick outline, so list the spot centres instead.
+Next free: Ages k 673, seed 2473. Beauty Palace k 709, seed 2509. Fairy Boutique k 483, seed 2371. Rainbow Ribbon Fairies k 568, seed 2368. Tales and Magic k 545, seed 2345. Candy Fairies k 486, seed 2942. Rainbow Ribbons k 42. sw.js cache now my-games-91.
+Last makes: FA_PEACOCKFAN, BP_QUEEN, RR_HOURGLASS, C1_BIGGUMBALLS, B3_DRESSROOM, MT_MESSAGE.
+Test with dec17/shots.py (FULL folder paths) and dec22c/keep_test.py. notes.py makes the Hand Off Notes PDF. Next job: read this file first.
