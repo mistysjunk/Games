@@ -6430,7 +6430,7 @@ RH.CHAPTERS = [
     }).catch(function () {});
   }
   /* ---------- Oct 26: every half-done drawing is remembered (on this device AND in her Claude account), so closing the game never loses her place ---------- */
-  var PKEY = KEY + "-prog", PROG = { d: {}, last: null, at: 0 }, progDoc = null, progT = 0, progSent = "", moved = false, PMAX = 80;
+  var PKEY = KEY + "-prog", PROG = { d: {}, last: null, at: 0 }, progDoc = null, progT = 0, progSent = "", moved = false, PMAX = 160;
   function goodP(p) { return !!p && p.seed > 0 && Array.isArray(p.t) && p.t.length > 0 && p.t.every(function (v) { return typeof v === "number" && isFinite(v); }); }
   function cleanProg(o) { // keep only well-formed entries, newest first, at most PMAX of them
     var out = { d: {}, last: null, at: 0 };
