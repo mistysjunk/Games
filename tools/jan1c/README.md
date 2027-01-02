@@ -1,0 +1,9 @@
+# Jan 1 2027 (third job): 3 new drawings in Rainbow Ribbon Fairies (82), and that game in a new random order
+add_jan1c.py did the adding (already run, do not run again), then shuffle_two.py here (Misty asked; every drawing ended in a new place; run it again if one stays put). Use THIS copy of shuffle_two.py from now on for Rainbow Ribbon Fairies and Fairy Boutique, ONLY if she asks; NEVER tell her the order. 140 lines, 7 tricky.
+q1 rr-cosmetics k 587 seed 2387, q2 rr-jewelboutique k 588 seed 2388, q3 rr-supperclub k 589 seed 2389. She said "add to the fairies"; the game and the names are Claude's assumptions, she was told. No pictures are waiting.
+Thin script lettering (q2 sign): do NOT use sol(), the plain middle line reads better; add the dot of an i by hand. Block letters (q1): sol(). Two rows of hair pearls (q3): W() the band, E() one oval each. Grey skin: prep.py.
+Steps: copy the scripts, pictures as q1o.png and q1.png, face boxes H in base.py, prep.py if grey, bash go2.sh q1 ..., look at q1_a.png and s_q1.png, eyesheet.py for eyes, eyes.py, go2.sh again, add, test. More: ../jan1b/README.md and ../dec31f/README.md.
+Next free: Rainbow Ribbon Fairies k 590, seed 2390. Fairy Boutique k 483, seed 2371. Ages k 674, seed 2474. Tales and Magic k 545, seed 2345. Candy Fairies k 486, seed 2942. Rainbow Ribbons k 42. sw.js cache now my-games-100.
+Last RH.make lines: RR_SUPPERCLUB, FA_UMBRELLA, C1_BIGGUMBALLS, MT_MESSAGE.
+Room: about 100 drawings a game is Claude's suggestion. Ages (86) after about 100: suggest a second game. Tales and Magic (40) and Candy Fairies (31) save 80 half-done: raise PMAX before either passes 80.
+Test with dec17/shots.py (FULL folder paths) and dec22c/keep_test.py. notes.py makes the Hand Off Notes PDF. The backup zip is this whole folder without .git. Next job: read this file first.
